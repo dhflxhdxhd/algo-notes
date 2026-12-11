@@ -1,3 +1,4 @@
+
 import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
@@ -6,13 +7,12 @@ public class Main {
         int k = sc.nextInt();
 
         int[] arr = new int[10001];
-        int maxNum = 0;
+        int maxNum = 10000;
 
         for (int i = 0; i < n; i++) {
             int pos = sc.nextInt();
             char c = sc.next().charAt(0);
 
-            maxNum = Math.max(maxNum, pos);
             if(c == 'G'){
                 arr[pos] = 1;
             }else if(c == 'H'){
@@ -21,19 +21,17 @@ public class Main {
         }
 
         int maxScore = 0;
-        for (int start = 0; start <= maxNum; start++) {
+        for(int i=0; i<= maxNum - k ; i++){
             int score = 0;
-            int end = Math.min(10000, start + k);
-
-            for (int pos = start; pos <= end; pos++) {
-                score += arr[pos];
+            for(int j=i; j<= i+k ; j++){
+                score += arr[j];
             }
-
             maxScore = Math.max(maxScore, score);
         }
-
 
         System.out.println(maxScore);
 
     }
 }
+
+
