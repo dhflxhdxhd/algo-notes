@@ -40,13 +40,15 @@ public class Main {
         int[] dr = {-1, 0, 1, 0};
         int[] dc = {0, 1, 0, -1};
         int count = 0;
+
+        int[] slashTurn = {1, 0, 3, 2};
+        int[] backslashTurn = {3, 2, 1, 0};
+
         while(inArea(row, col, n)){
             if(grid[row][col] == '/'){
-                int[] turn = {1, 0, 3, 2};
-                dir = turn[dir];
+                dir = slashTurn[dir];
             }else{
-                int[] turn = {3,2, 1,0 };
-                dir = turn[dir];
+                dir = backslashTurn[dir];
             }
 
             row += dr[dir];
